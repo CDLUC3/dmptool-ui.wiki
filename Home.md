@@ -1,9 +1,9 @@
 ## Table of Contents
 - [Introduction](#introduction)
 - [GraphQL](#graphql)
+- [AWS CodeBuild](#aws-codebuild)
 - [Backend APIs] (#backend-apis)
 - [Authentication] (#authentication)
-- [AWS CodeBuild](#aws-codebuild)
 
 
 ## Introduction
