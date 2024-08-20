@@ -1,6 +1,8 @@
 ## Table of Contents
 - [Introduction](#introduction)
 - [GraphQL](#graphql)
+- [Backend APIs] (#backend-apis)
+- [Authentication] (#authentication)
 - [AWS CodeBuild](#aws-codebuild)
 
 
@@ -54,3 +56,15 @@ https://github.com/apollographql/apollo-client-nextjs
 
 ## AWS CodeBuild
 We use AWS CodeBuild to build our app in the pipeline. It uses a set of build commands in the file `buildspec.yaml` located at the root of the app.
+
+## Backend APIs
+Outside of GraphQL requests, the app uses two API endpoints to sign up and log in users.
+- process.env.NEXT_PUBLIC_SERVER_ENDPOINT}/signin
+- process.env.NEXT_PUBLIC_SERVER_ENDPOINT}/signup
+
+## Authentication
+For simple log ins, the backend will return a Jason Web Token when a user logs in. The frontend app takes that token and stores it in an http only cookie. The app will verify the token before allowing access to certain protected pages.
+
+For all requests, the auth token needs to be passed in the Header to the backend for added security.
+
+
