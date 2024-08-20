@@ -14,27 +14,29 @@ The app is a hybrid framework using both frontend and backend logic. The app inc
 The app uses Apollo Client to make requests to the backend Apollo Server. The app uses a shared instance of Apollo Client, located at lib/graphql/client/apollo-client.js for client components:
 
 ```bash
-`import { ApolloClient, InMemoryCache } from "@apollo/client";`
+import { ApolloClient, InMemoryCache } from "@apollo/client";
 
-const createApolloClient = () => {`
-    `return new ApolloClient({`
-        `uri: process.env.NEXT_PUBLIC_GRAPHQL_SERVER_ENDPOINT,`
-        `cache: new InMemoryCache(),`
-    `});`
-`};
+const createApolloClient = () => {
+    return new ApolloClient({
+        `uri: process.env.NEXT_PUBLIC_GRAPHQL_SERVER_ENDPOINT,
+        `cache: new InMemoryCache(),
+    });
+};
 
 export default createApolloClient;
 ```
 
 An example of it's usage is:
 
-`  const client = createApolloClient();`
+```bash
+  const client = createApolloClient();
 
-  `const { data } = await client.query({`
-    `query: graphqlQuery,`
-    `variables: { name: searchTerm },`
-    `context: { fetchOptions: { signal } }`
-  `});`
+  const { data } = await client.query({
+    query: graphqlQuery,
+    variables: { name: searchTerm },
+    context: { fetchOptions: { signal } }
+  });
+```
 
 The app is using `graphql-codegen` to generate types from graphql queries and mutations. Please place your queries in the `graphql` directory and name the file like `graphql/<name>.<query|mutation>.graphql` per the `codegen.ts` config file.
 This will generate the `generated/graphql.tsx` file, and you can use the generated functions or documents to make the graphql requests.
