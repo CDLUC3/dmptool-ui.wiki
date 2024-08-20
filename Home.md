@@ -1,6 +1,7 @@
 ## Table of Contents
 - [Introduction](#introduction)
 - [GraphQL](#graphql)
+- [AWS CodeBuild](#aws-codebuild)
 
 
 ## Introduction
@@ -51,4 +52,5 @@ https://www.apollographql.com/blog/how-to-use-apollo-client-with-next-js-13
 https://www.apollographql.com/blog/using-apollo-client-with-next-js-13-releasing-an-official-library-to-support-the-app-router
 https://github.com/apollographql/apollo-client-nextjs
 
-
+## AWS CodeBuild
+We use AWS CodeBuild to build our app in the pipeline. It uses a set of build commands in the file `buildspec.yaml` located at the root of the app.
