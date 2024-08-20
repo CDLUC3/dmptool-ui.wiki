@@ -2,8 +2,8 @@
 - [Introduction](#introduction)
 - [GraphQL](#graphql)
 - [AWS CodeBuild](#aws-codebuild)
-- [Backend APIs] (#backend-apis)
-- [Authentication] (#authentication)
+- [Backend APIs](#backend-apis)
+- [Authentication](#authentication)
 
 
 ## Introduction
