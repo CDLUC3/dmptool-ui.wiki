@@ -32,7 +32,9 @@ To submit a PR, branch from development and ensure the following criteria are me
 
 ### PR Checklist
 ✅ Manual testing is complete
+
 ✅ Works on mobile and desktop
+
 ✅ Works in all supported browsers:
 - Chrome
 - Firefox
