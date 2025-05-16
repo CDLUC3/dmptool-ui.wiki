@@ -1,39 +1,50 @@
 # Development requirements
-Development must be `mobile first`.
+All development must follow a `mobile-first` approach.
 
 ## Test your code
-As our codebase grows and evolves, we need to be sure that features are still working as expected, and that new code does not introduce any breaks in the code.
+As the codebase grows, testing ensures features work as expected and prevents regressions.
+We use:
 
-Our policy for unit tests is that they should have a minimum of 85% coverage.
+- React Testing Library with Jest for unit tests.
+- Cypress for functional (end-to-end) testing.
 
-We use `React Testing Library` with `jest` for our unit tests.
+### Unit test requirements
+- Minimum 85% test coverage is required.
+- All unit tests must pass before submitting a PR.
+- Include accessibility tests using [jest-axe](https://github.com/nickcolley/jest-axe).
 
-### Cypress
-cypress is installed for implementing functional testing.
+## Coding Style & Conventions
+- Build for both mobile and desktop devices.
+- Follow the style guidelines in `app/[locale]/styleguide`.
+- Use Sass and CSS Modules to scope styles and avoid collisions.
+- Code formatting is enforced via `.editorconfig`.
 
-## Coding style conventions
-- Make sure to code for both `mobile` and `desktop` devices.
-- Please incorporate all standard styles outlined in the `app/[locale]/styleguide`
-- Please use sass and CSS modules to scope the styles and prevent overriding of styles
-- The app is using the `.editorconfig` file to maintain consistent formatting across the app.
 
 ## GitHub Branching Overview
-The app uses the `main` branch and `development` branch to manage development work and ensure that the `main` branch always represents a stable version of the system.
+We follow a simple branching model:
+- **main**: stable production-ready code
+- **development**: active development (features, bug fixes)
 
-**main**: the latest stable version
-**development**: the latest bug fixes and enhancements. 
+Currently all feature and bug-fix branches should branch off development.
+ 
+## Pull Request reviews
+To submit a PR, branch from development and ensure the following criteria are met:
 
-## PR reviews
-Currently, when changes are being made, we branch off of the `development` branch. 
+### PR Checklist
+✅ Manual testing is complete
+✅ Works on mobile and desktop
+✅ Works in all supported browsers:
+- Chrome
+- Firefox
+- Safari
+- Microsoft Edge
 
-### Minimum criteria to qualify for PR reviews
-When the following criteria is met, the changes can be submitted for PR review:
-- **Manual testing** of changes must be conducted
-- Please test for both `mobile` and `desktop` devices
-- Changes must work on supported browsers
--- We support the following browsers: Chrome, Microsoft Edge, Safari and Firefox.
-- The associated unit test, and all existing unit tests, must pass and have a minimum of 85% coverage
-- Accessibility tests must be included in the unit tests
--- We are currently using `jest-axe` in our unit tests
--- **Use browser tools** like [Wave](https://wave.webaim.org/) to identify accessibility issues
--- Keyboard navigation of changes, and testing using a screen reader, like VoiceOver (on Macs) should be conducted
+✅ Unit tests:
+- Cover new functionality (≥ 85% coverage)
+- All existing tests pass
+
+✅ Accessibility:
+- Run [jest-axe](https://github.com/nickcolley/jest-axe) in your tests
+- Use browser tools like [WAVE](https://wave.webaim.org/) to detect issues
+- Test with keyboard navigation
+- Test with a screen reader (e.g., VoiceOver on macOS)
