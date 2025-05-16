@@ -11,22 +11,44 @@ The dmsp_frontend_app is a web application built using NextJS React framework an
 
 This app was bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-The app is a hybrid framework using both frontend and backend logic. The app includes some API endpoints for dealing with authentication - namely for creating an http-only auth cookie, and for checking auth state, and deleting the auth cookie. It also uses middleware to control access to pages based on authentication and roles.
+The app is a hybrid framework using both frontend and backend logic. The app includes one API endpoints for checking auth state. It also uses middleware to check for tokens and to handle routing for localization.
 
 ## Graphql
-The app uses Apollo Client to make requests to the backend Apollo Server. The app uses a shared instance of Apollo Client, located at lib/graphql/client/apollo-client.js for client components:
+The app uses Apollo Client to make requests to the backend Apollo Server. The app uses an ApolloWrapper, which is located at `lib/graphql/apollo-wrapper.tsx` to implement Apollo Client on the pages.
 
-```bash
-import { ApolloClient, InMemoryCache } from "@apollo/client";
+When adding a new Graphql query or mutation, they should be added in the `/graphql` directory. Then, when you run the `npm run generate` command, `graphql-codegen` will generate the types, queries and mutations to be used in the components.
 
-const createApolloClient = () => {
-    return new ApolloClient({
-        `uri: process.env.NEXT_PUBLIC_GRAPHQL_SERVER_ENDPOINT,
-        `cache: new InMemoryCache(),
+The generated file is located at `generated/graphql.tsx`.
+
+### Using the generated files in your component
+
+There are many options available to you from the generated graphql.tsx file. For example, in addition to the basic query function, you have the option to use `lazy` queries, `suspense` queries, and also access the actual `gql` document.
+
+#### Examples of usage:
+```
+import {
+  useMeQuery,
+} from '@/generated/graphql';
+
+  const { data, loading: queryLoading, error: queryError, refetch } = useMeQuery();
+
+```
+#### Server action
+```
+import { UpdateTemplateDocument, TemplateVisibility } from "@/generated/graphql";
+
+  try {
+    // Execute the mutation using the shared handler
+    return executeGraphQLMutation({
+      document: UpdateTemplateDocument,
+      variables: { templateId, name, visibility },
+      dataPath: "updateTemplate"
     });
-};
 
-export default createApolloClient;
+  } catch (error) {
+    logger.error(`[Update Template Error]: ${error}`, { error });
+    return { success: false, errors: ["There was a problem connecting to the server. Please try again."] };
+  }
 ```
 
 An example of it's usage is:
