@@ -4,7 +4,7 @@
 - [AWS CodeBuild](#aws-codebuild)
 - [Backend APIs](#backend-apis)
 - [Authentication](#authentication)
-
+- [[Coding Conventions]]
 
 ## Introduction
 The dmsp_frontend_app is a web application built using NextJS React framework and TypeScript. The app serves up all the pages for the DMP Tool, and uses Apollo GraphQL Client to make requests to the backend server.
